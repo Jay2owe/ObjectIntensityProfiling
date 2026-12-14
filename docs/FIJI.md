@@ -2,7 +2,7 @@
 
 Measure intensity from centre to edge.
 
-[Run in Fiji](#run-in-fiji) | [Read and save results](#read-and-save-results) | [Worked example](#worked-example) | [Automation](#automation)
+[Run in Fiji](#run-in-fiji) | [Read and save results](#read-and-save-results) | [Worked example](#worked-example) | [Automation](#automation) | [Numerical results and CSV](Analysis.md)
 
 ## Install
 
@@ -38,7 +38,21 @@ Inspect Per_Object_Profiles.csv for the object and bin of interest. ValueNorm de
 
 Use a filled circular label over a constant raw image. Occupied radial bins should have equal raw means. Brighten only the centre and compare inner bins.
 
+### Example output
+
+The signal is constant inside each block. Label 3 has intensity 150 in occupied interior bins. Missing bins contain no samples and should stay separate from zero signal.
+
+| Source | Label | Voxel count | Partner | Radial core/edge |
+| --- | --- | --- | --- | --- |
+| Source | 1 | 192 | Signal | 1 |
+| Source | 2 | 192 | Signal | 1 |
+| Source | 4 | 192 | Signal | 1 |
+
+[Reproduce this table with the practice script](Analysis.md#worked-example).
+
 ## Automation
+
+[Run a self-contained Groovy example and export measurements](Analysis.md).
 
 Open **Plugins > New > Macro** in Fiji. Replace Objects and DAPI with open window titles. Use the same raw name for the reference. Paste the command and choose **Run**.
 
